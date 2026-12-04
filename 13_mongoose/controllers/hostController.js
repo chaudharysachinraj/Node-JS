@@ -28,7 +28,7 @@ exports.getEditHome = (req, res, next) => {
 
 exports.postAddHome = (req, res, next) => {
   const { houseName, price, location, rating, photoUrl, description } = req.body;
-  const newHome = new Home(houseName, price, location, rating, photoUrl, description);
+  const newHome = new Home({houseName, price, location, rating, photoUrl, description});
 
   newHome.save().then((rows) => {
     res.redirect("/host/host-homes");
@@ -37,6 +37,7 @@ exports.postAddHome = (req, res, next) => {
 
 exports.postEditHome = (req, res, next) => {
   const { id, houseName, price, location, rating, photoUrl, description } = req.body;
+  console.log('Req body:', houseName, price, location, rating, photoUrl, description)
   const newHome = new Home(houseName, price, location, rating, photoUrl, description, id);
   newHome.save().then(error => {
     if (error) {
@@ -55,7 +56,7 @@ exports.postDeleteHome = (req, res, next) => {
 
 
 exports.getHostHomes = (req, res, next) => {
-  Home.fetchAll().then(registeredHomes => { 
+  Home.find().then(registeredHomes => { 
     res.render("host/host-homes", {
       pageTittle: "Host Homes",
       homes: registeredHomes,

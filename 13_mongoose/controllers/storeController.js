@@ -2,7 +2,7 @@ const Home  = require("../models/Home");
 const Favourite = require("../models/favourite");
 
 exports.getIndex = (req, res, next) => {
-  Home.fetchAll().then(registeredHomes => { 
+  Home.find().then(registeredHomes => { 
     res.render("store/index", { 
       homes: registeredHomes, 
       pageTittle: 'Hamara airbnb' 
@@ -13,7 +13,7 @@ exports.getIndex = (req, res, next) => {
 
 
 exports.getHomes = (req, res, next) => {
-  Home.fetchAll().then(registeredHomes => { 
+  Home.find().then(registeredHomes => { 
     res.render("store/homes", { homes: registeredHomes, pageTittle: 'Hamara airbnb' 
     }); 
   });
@@ -21,7 +21,7 @@ exports.getHomes = (req, res, next) => {
 
 exports.getFavourites = (req, res, next) => {
   Favourite.fetchAll().then(favouriteIds => {
-    Home.fetchAll().then(registeredHomes => { 
+    Home.find().then(registeredHomes => { 
        const favouriteHomeIds = new Set(
         favouriteIds.map(favourite => favourite.homeId.toString())
       );
